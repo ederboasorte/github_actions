@@ -17,6 +17,7 @@ jobs:
   segundo-job:
     name: "Instalação do NodeJS"
     runs-on: ubuntu-latest
+    needs: primeiro-job
     steps:
       - name: "Verifica a versão atual do NodeJS"
         run: node --version
