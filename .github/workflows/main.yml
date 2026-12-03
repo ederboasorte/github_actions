@@ -1,4 +1,4 @@
-name: primeira-pipeline
+name: "CI-CD - Dockerhub"
 on:
   push:
     branches: ["main"]
@@ -8,6 +8,7 @@ jobs:
     name: "CI-CD"
     runs-on: ubuntu-latest
     steps:
+
       - name: "Checkout - Obtendo o código"
         uses: actions/checkout@v7
 
@@ -16,6 +17,17 @@ jobs:
         with:
           username: ${{ vars.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+      
+      - name: "Construindo a imagem Docker - Build and Push"
+        uses: docker/build-push-action@v7.4.0
+        with:
+          context: ./src
+          file: ./src/Dockerfile
+          push: true
+          tags: |
+            ${{ vars.DOCKERHUB_USERNAME }}/app-teste:v${{ github.run_number}}
+            ${{ vars.DOCKERHUB_USERNAME }}/app-teste:latest
+        
 
 
 
